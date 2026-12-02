@@ -2,7 +2,7 @@ import sqlite3
 from pathlib import Path
 import os
 import psycopg
-from psycopg.rows import dict_rows
+from psycopg.rows import dict_row
 
 # Always use the database inside the backend folder
 DB_PATH = Path(__file__).resolve().parent / "rating.db"
@@ -13,7 +13,7 @@ def get_connection():
 
     return psycopg.connect(
         database_url,
-        row_factory = dict_rows
+        row_factory = dict_row
     )
 
 
