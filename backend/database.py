@@ -1,14 +1,20 @@
 import sqlite3
 from pathlib import Path
+import os
+import psycopg
 
 # Always use the database inside the backend folder
 DB_PATH = Path(__file__).resolve().parent / "rating.db"
 
 
 def get_connection():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+    database_url = os.environ["DATABASE_URL"]
+
+    return psycopg.connect(
+        database_url,
+        row_factory = psycopg.rows
+    )
+
 
 
 def initialize_database():
